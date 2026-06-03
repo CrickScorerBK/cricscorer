@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricScorer.Live</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b111e;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col justify-between max-w-md mx-auto border-x border-slate-900 shadow-2xl relative">
+
+    <!-- Top Navigation -->
+    <header class="flex justify-between items-center px-5 py-4 border-b border-slate-900 bg-[#0b111e]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-heart-pulse text-[#00e676] text-xl"></i>
+            <h1 class="text-xl font-bold tracking-tight text-white">CricScorer<span class="text-slate-400 font-medium">.Live</span></h1>
+        </div>
+        <i class="fa-solid fa-lock text-slate-500 text-lg"></i>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="px-4 py-5 space-y-6 flex-1">
+
+        <!-- Banner Announcement -->
+        <div class="bg-gradient-to-b from-slate-900 to-[#111827] rounded-2xl border border-slate-850 p-5 shadow-lg relative overflow-hidden">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">ZBSM ELITE CUP 2026</p>
+            <h2 class="text-2xl font-bold text-white leading-tight mb-2">Thank you for an unforgettable <span class="text-amber-400">season.</span></h2>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">The tournament has concluded. Thank you to every player, official, and fan.</p>
+            <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full">
+                <i class="fa-solid fa-trophy text-amber-500 text-xs"></i>
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wide">CHAMPIONS: Invictus Sixteen!</span>
+            </div>
+        </div>
+
+        <!-- 🔴 NEW: DYNAMIC LIVE MATCH SCOREBOARD -->
+        <div id="live-match-section" class="hidden space-y-3">
+            <div class="flex items-center gap-2 px-1">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-widest text-red-500">Live Match</span>
+            </div>
+            
+            <div class="bg-[#111827] rounded-2xl border border-red-500/20 p-5 shadow-xl bg-gradient-to-r from-[#111827] to-slate-900">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Current Match</span>
+                    <span class="text-[10px] font-bold bg-red-500/10 text-red-400 px-2 py-0.5 rounded-md border border-red-500/20 uppercase animate-pulse">In Progress</span>
+                </div>
+                <div class="grid grid-cols-7 items-center text-center">
+                    <div class="col-span-2 space-y-1">
+                        <div class="w-10 h-10 bg-amber-500/10 border border-amber-500/20 rounded-xl mx-auto flex items-center justify-center font-bold text-amber-400">MK</div>
+                        <p class="text-xs font-bold text-slate-300 truncate">MIGHTY KING</p>
+                    </div>
+                    <div class="col-span-3 space-y-1">
+                        <h3 id="index-live-score" class="text-2xl font-black text-white tracking-tight">0 / 0</h3>
+                        <p id="index-live-overs" class="text-[11px] text-slate-400 font-medium bg-slate-800/80 px-2 py-0.5 rounded-full inline-block">0.0 Overs</p>
+                    </div>
+                    <div class="col-span-2 space-y-1">
+                        <div class="w-10 h-10 bg-blue-500/10 border border-blue-500/20 rounded-xl mx-auto flex items-center justify-center font-bold text-blue-400">MC</div>
+                        <p class="text-xs font-bold text-slate-300 truncate">MASTER CHAMP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tournaments Grid -->
+        <div class="space-y-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-500 text-sm"></i>Tournaments</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-[#111827] rounded-2xl border border-slate-850 p-4 text-center space-y-2 flex flex-col items-center justify-center min-h-[120px]">
+                    <div class="w-9 h-9 bg-amber-500/10 rounded-full flex items-center justify-center text-amber-500 text-sm"><i class="fa-solid fa-award"></i></div>
+                    <h4 class="text-xs font-bold uppercase tracking-wide text-white">CRICK FEST 2026</h4>
+                    <p class="text-[11px] text-slate-500 font-medium">8 Teams</p>
+                </div>
+                <div class="bg-[#111827] rounded-2xl border border-slate-850 p-4 text-center space-y-2 flex flex-col items-center justify-center min-h-[120px]">
+                    <div class="w-9 h-9 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 text-sm"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4 class="text-xs font-bold uppercase tracking-wide text-white">ZBSM ELITE CUP</h4>
+                    <p class="text-[11px] text-slate-500 font-medium">10 Teams</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Results Area -->
+        <div class="space-y-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-simple text-emerald-400 text-sm"></i>Recent Results</h3>
+            <div class="bg-[#111827] rounded-2xl border border-slate-850 p-5 space-y-4">
+                <div class="flex justify-between items-center text-[11px] font-semibold text-slate-500 tracking-wide">
+                    <span>CRICK FEST 2026</span>
+                    <span>Jun 1</span>
+                </div>
+                <div class="flex justify-between items-center px-2">
+                    <span class="text-sm font-medium text-slate-400">MIGHTY KING</span>
+                    <span class="text-xs font-semibold text-slate-500">VS</span>
+                    <span class="text-sm font-bold text-white">MASTER CHAMP</span>
+                </div>
+                <div class="pt-2 border-t border-slate-850/60 flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                    <i class="fa-solid fa-circle-dot text-[8px]"></i>
+                    <span>MASTER CHAMP won by 6 wickets</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Professional Footer Credit -->
+    <footer class="text-center py-6 text-[10px] font-bold text-slate-600 tracking-widest uppercase">
+        PROUDLY DEVELOPED BY YOU & ME
+    </footer>
+
+    <!-- 🌐 FIREBASE REAL-TIME SYNC SCRIPT -->
+    <script>
+        const fetchURL = "https://crickscorer-8f149-default-rtdb.firebaseio.com/live_match.json";
+
+        async function fetchLiveScore() {
+            try {
+                let response = await fetch(fetchURL);
+                let data = await response.json();
+                
+                const liveSection = document.getElementById('live-match-section');
+                
+                // ডাটাবেজে ডাটা থাকলে এবং খেলা রিসেট না হলে লাইভ কার্ড দেখাবে
+                if (data && (data.runs > 0 || data.totalBalls > 0 || data.wickets > 0)) {
+                    liveSection.classList.remove('hidden');
+                    document.getElementById('index-live-score').innerText = data.score;
+                    document.getElementById('index-live-overs').innerText = data.overs + " Overs";
+                } else {
+                    // কোনো খেলা না চললে বা রিসেট থাকলে লাইভ কার্ড হাইড থাকবে
+                    liveSection.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("Firebase fetch error:", error);
+            }
+        }
+
+        // প্রতি ৩ সেকেন্ড পর পর ডাটা চেক করবে
+        setInterval(fetchLiveScore, 3000);
+        fetchLiveScore();
+    </script>
+
+</body>
+</html>

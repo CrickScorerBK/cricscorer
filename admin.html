@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CricScorer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#0f172a] text-slate-100 font-sans min-h-screen">
+
+    <!-- Top Navbar -->
+    <nav class="bg-[#1e293b] p-4 flex justify-between items-center shadow-md border-b border-slate-700">
+        <div class="flex items-center space-x-3">
+            <a href="index.html" class="text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <span class="font-bold text-lg tracking-wide text-amber-400"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> Admin Panel</span>
+        </div>
+        <span class="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full font-bold">LIVE MATCH</span>
+    </nav>
+
+    <!-- Main Scoring Console -->
+    <div class="p-4 max-w-md mx-auto space-y-4">
+        
+        <!-- Live Preview Card -->
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 text-center shadow-lg">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Current Live Status</div>
+            <div class="text-3xl font-black text-white" id="live-score">0 / 0</div>
+            <div class="text-sm text-slate-400 font-semibold mt-1">Overs: <span id="live-overs">0.0</span></div>
+            <div class="mt-2 text-xs bg-slate-800 text-emerald-400 py-1 px-3 rounded-full w-fit mx-auto font-medium">
+                MIGHTY KING vs MASTER CHAMP
+            </div>
+        </div>
+
+        <!-- Run Buttons Group -->
+        <div class="bg-[#1e293b] p-4 rounded-xl border border-slate-700 shadow-md space-y-3">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i class="fa-solid fa-plus mr-1"></i> Add Runs</h3>
+            <div class="grid grid-cols-4 gap-2">
+                <button class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg border border-slate-600 text-lg active:scale-95 transition-all">+0</button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg border border-slate-600 text-lg active:scale-95 transition-all">+1</button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg border border-slate-600 text-lg active:scale-95 transition-all">+2</button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg border border-slate-600 text-lg active:scale-95 transition-all">+3</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button class="bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 rounded-lg text-lg active:scale-95 transition-all">FOUR (+4)</button>
+                <button class="bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 rounded-lg text-lg active:scale-95 transition-all">SIX (+6)</button>
+            </div>
+        </div>
+
+        <!-- Extras & Wicket Controls -->
+        <div class="grid grid-cols-2 gap-3">
+            <!-- Extras Box -->
+            <div class="bg-[#1e293b] p-4 rounded-xl border border-slate-700 shadow-md space-y-2">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Extras</h3>
+                <button class="w-full bg-amber-600/20 text-amber-400 border border-amber-500/30 font-bold py-2 rounded-lg text-sm active:scale-95 transition-all">WIDE (+1)</button>
+                <button class="w-full bg-amber-600/20 text-amber-400 border border-amber-500/30 font-bold py-2 rounded-lg text-sm active:scale-95 transition-all">NO BALL (+1)</button>
+            </div>
+            
+            <!-- Wicket Box -->
+            <div class="bg-[#1e293b] p-4 rounded-xl border border-slate-700 shadow-md flex flex-col justify-between">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Out</h3>
+                <button class="w-full bg-red-600 hover:bg-red-500 text-white font-black py-5 rounded-xl text-center shadow-lg shadow-red-900/20 active:scale-95 transition-all">
+                    <i class="fa-solid fa-skull-crossbones block text-lg mb-1"></i>
+                    WICKET
+                </button>
+            </div>
+        </div>
+
+        <!-- Match Management Controls -->
+        <div class="bg-[#1e293b] p-4 rounded-xl border border-slate-700 shadow-md space-y-2">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Match Functions</h3>
+            <div class="grid grid-cols-2 gap-2">
+                <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-2 px-3 rounded-lg text-xs border border-slate-700 active:scale-95 transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Undo Ball
+                </button>
+                <button class="bg-red-950/40 hover:bg-red-900/40 text-red-400 font-semibold py-2 px-3 rounded-lg text-xs border border-red-900/50 active:scale-95 transition-all">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Reset Match
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-[10px] text-slate-500 tracking-wider uppercase">
+        CricScorer Control Panel
+    </footer>
+    <!-- Firebase Dynamic Scoring Logic -->
+    <script>
+        // আপনার নিজস্ব ফায়ারবেজ URL
+        const dbURL = "https://crickscorer-8f149-default-rtdb.firebaseio.com/live_match.json";
+
+        let runs = 0;
+        let wickets = 0;
+        let totalBalls = 0;
+        let ballHistory = [];
+
+        const scoreDisplay = document.getElementById('live-score');
+        const oversDisplay = document.getElementById('live-overs');
+
+        // ডাটাবেজে স্কোর পাঠানোর ফাংশন (গ্লোবাল লাইভ)
+        async function syncWithFirebase() {
+            let overs = Math.floor(totalBalls / 6);
+            let balls = totalBalls % 6;
+            let formattedOvers = `${overs}.${balls}`;
+
+            // স্ক্রিন আপডেট
+            scoreDisplay.innerText = `${runs} / ${wickets}`;
+            oversDisplay.innerText = formattedOvers;
+
+            // ফায়ারবেজে ডাটা পুশ করা
+            try {
+                await fetch(dbURL, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        score: `${runs} / ${wickets}`,
+                        overs: formattedOvers,
+                        runs: runs,
+                        wickets: wickets,
+                        totalBalls: totalBalls,
+                        history: ballHistory
+                    })
+                });
+            } catch (error) {
+                console.error("Firebase sync failed:", error);
+            }
+        }
+
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', async function() {
+                const text = this.innerText;
+
+                if (wickets >= 10 && !text.includes('Undo') && !text.includes('Reset')) {
+                    alert("All Out! Match Completed.");
+                    return;
+                }
+
+                let currentBallState = { runsAdded: 0, wicketsAdded: 0, ballsAdded: 0 };
+
+                if (text === '+0') { totalBalls++; currentBallState.ballsAdded = 1; }
+                else if (text === '+1') { runs += 1; totalBalls++; currentBallState.runsAdded = 1; currentBallState.ballsAdded = 1; }
+                else if (text === '+2') { runs += 2; totalBalls++; currentBallState.runsAdded = 2; currentBallState.ballsAdded = 1; }
+                else if (text === '+3') { runs += 3; totalBalls++; currentBallState.runsAdded = 3; currentBallState.ballsAdded = 1; }
+                else if (text.includes('FOUR')) { runs += 4; totalBalls++; currentBallState.runsAdded = 4; currentBallState.ballsAdded = 1; }
+                else if (text.includes('SIX')) { runs += 6; totalBalls++; currentBallState.runsAdded = 6; currentBallState.ballsAdded = 1; }
+                else if (text.includes('WIDE') || text.includes('NO BALL')) { runs += 1; currentBallState.runsAdded = 1; }
+                else if (text.includes('WICKET')) { wickets += 1; totalBalls++; currentBallState.wicketsAdded = 1; currentBallState.ballsAdded = 1; }
+                else if (text.includes('Undo')) {
+                    if (ballHistory.length > 0) {
+                        let lastBall = ballHistory.pop();
+                        runs -= lastBall.runsAdded;
+                        wickets -= lastBall.wicketsAdded;
+                        totalBalls -= lastBall.ballsAdded;
+                    } else { alert("No balls to undo!"); return; }
+                    syncWithFirebase();
+                    return;
+                }
+                else if (text.includes('Reset')) {
+                    if(confirm("Reset match?")) {
+                        runs = 0; wickets = 0; totalBalls = 0; ballHistory = [];
+                    }
+                    syncWithFirebase();
+                    return;
+                }
+
+                ballHistory.push(currentBallState);
+                syncWithFirebase();
+            });
+        });
+
+        // পেজ লোড হলে আগের স্কোর ফায়ারবেজ থেকে আনা (যদি থাকে)
+        async function loadCurrentScore() {
+            try {
+                let response = await fetch(dbURL);
+                let data = await response.json();
+                if(data) {
+                    runs = data.runs || 0;
+                    wickets = data.wickets || 0;
+                    totalBalls = data.totalBalls || 0;
+                    ballHistory = data.history || [];
+                    scoreDisplay.innerText = data.score;
+                    oversDisplay.innerText = data.overs;
+                }
+            } catch(e) { console.log("Load error", e); }
+        }
+        loadCurrentScore();
+    </script>
+
+</body>
+</html>
