@@ -3,147 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Match Scorecard - CricScorer</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Live Match - Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#0f172a] text-slate-100 font-sans min-h-screen">
+<body class="bg-gray-900 text-white min-h-screen flex flex-col justify-between">
 
-    <!-- Top Navbar with Back Button -->
-    <nav class="bg-[#1e293b] p-4 flex justify-between items-center shadow-md border-b border-slate-700">
-        <div class="flex items-center space-x-3">
-            <a href="index.html" class="text-slate-400 hover:text-white text-lg">
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-            <span class="font-bold text-lg tracking-wide text-emerald-400">CricScorer<span class="text-white">.Live</span></span>
+    <header class="bg-gray-800 p-4 border-b border-gray-700 flex items-center">
+        <button onclick="window.location.href='index.html'" class="text-blue-400 mr-3 font-bold">← Back</button>
+        <h1 class="text-lg font-bold" id="match-header">Live Scorecard</h1>
+    </header>
+
+    <main class="container mx-auto p-4 flex-grow space-y-4">
+        <!-- Main Dashboard Score -->
+        <div class="bg-gradient-to-r from-blue-900 to-gray-800 p-6 rounded-xl shadow-lg border border-blue-700 text-center">
+            <h2 class="text-3xl font-black text-yellow-400" id="live-runs">0 / 0</h2>
+            <p class="text-sm text-gray-300 mt-1" id="live-overs">Overs: 0.0</p>
         </div>
-        <button class="text-slate-400 hover:text-white">
-            <i class="fa-solid fa-share-nodes text-xl"></i>
-        </button>
-    </nav>
 
-    <!-- Main Content -->
-    <div class="p-4 max-w-md mx-auto space-y-4">
-
-        <!-- Live Score Header Card -->
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-2xl relative text-center">
-            <div class="flex justify-center items-center space-x-3 text-xs mb-3 text-slate-400">
-                <span class="bg-slate-800 px-2 py-0.5 rounded text-red-400 font-bold tracking-wide flex items-center space-x-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block animate-ping"></span>
-                    <span>COMPLETED</span>
-                </span>
-                <span>•</span>
-                <span class="flex items-center space-x-1">
-                    <i class="fa-regular fa-eye"></i>
-                    <span>52 total views</span>
-                </span>
+        <!-- Batsmen & Bowler Status -->
+        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 grid grid-cols-2 gap-4">
+            <div>
+                <p class="text-xs text-gray-400 uppercase tracking-wider">Batsmen</p>
+                <p class="font-bold text-sm text-white mt-1" id="str-name">Striker*</p>
+                <p class="font-medium text-sm text-gray-400" id="nstr-name">Non-Striker</p>
             </div>
-
-            <!-- Teams & Big Score Display -->
-            <div class="flex justify-between items-center my-4 px-2">
-                <!-- Team 1 -->
-                <div class="w-5/12 text-center">
-                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">MIGHTY KING</div>
-                    <div class="text-2xl font-black text-white">99/10</div>
-                    <div class="text-[11px] text-slate-500 font-medium">9.5 OV</div>
-                </div>
-                <!-- VS Divider -->
-                <div class="w-2/12 text-center text-xl italic font-black text-slate-600">VS</div>
-                <!-- Team 2 -->
-                <div class="w-5/12 text-center">
-                    <div class="text-xs font-black text-white uppercase tracking-wider mb-1">MASTER CHAMP</div>
-                    <div class="text-2xl font-black text-emerald-400">100/4</div>
-                    <div class="text-[11px] text-slate-400 font-medium">8.4 OV</div>
-                </div>
-            </div>
-
-            <!-- Match Result Banner -->
-            <div class="mt-4 bg-emerald-950/40 border border-emerald-800/60 rounded-xl p-3 text-sm font-bold text-emerald-400 flex items-center justify-center space-x-2">
-                <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
-                <span>MASTER CHAMP WON BY 6 WICKETS</span>
-            </div>
-
-            <!-- Man of the Match Box -->
-            <div class="mt-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold py-1.5 px-4 rounded-full w-fit mx-auto uppercase tracking-wider flex items-center space-x-1.5">
-                <i class="fa-solid fa-star"></i>
-                <span>MOM: MOBAROK MASUK</span>
+            <div class="text-right">
+                <p class="text-xs text-gray-400 uppercase tracking-wider">Bowler</p>
+                <p class="font-bold text-sm text-green-400 mt-1" id="bwl-name">Current Bowler</p>
             </div>
         </div>
 
-        <!-- Tab Menu (Scorecard, Analysis, Info, Timeline) -->
-        <div class="flex border-b border-slate-800 text-sm font-semibold">
-            <button class="w-1/4 pb-3 text-emerald-400 border-b-2 border-emerald-400 text-center">Scorecard</button>
-            <button class="w-1/4 pb-3 text-slate-500 text-center hover:text-slate-300">Analysis</button>
-            <button class="w-1/4 pb-3 text-slate-500 text-center hover:text-slate-300">Info</button>
-            <button class="w-1/4 pb-3 text-slate-500 text-center hover:text-slate-300">Timeline</button>
-        </div>
-
-        <!-- Detailed Innings Table Box -->
-        <div class="bg-[#1e293b] border border-slate-700 rounded-xl overflow-hidden shadow-md">
-            <!-- Innings Header -->
-            <div class="bg-slate-800/80 p-3 flex justify-between items-center border-b border-slate-700">
-                <span class="font-bold text-sm text-white uppercase tracking-wide">MIGHTY KING INNINGS</span>
-                <span class="text-xs bg-slate-900 px-2 py-0.5 rounded text-slate-300 font-bold">99/10 (9.5)</span>
-            </div>
-
-            <!-- Table Header -->
-            <div class="grid grid-cols-12 gap-1 p-2.5 text-[10px] font-bold text-slate-400 uppercase border-b border-slate-800 tracking-wider">
-                <div class="col-span-6">Batter</div>
-                <div class="col-span-1 text-center">R</div>
-                <div class="col-span-1 text-center">B</div>
-                <div class="col-span-1 text-center">4s</div>
-                <div class="col-span-1 text-center">6s</div>
-                <div class="col-span-2 text-right">SR</div>
-            </div>
-
-            <!-- Batter Row 1 -->
-            <div class="grid grid-cols-12 gap-1 p-2.5 text-xs border-b border-slate-800/50 items-center">
-                <div class="col-span-6">
-                    <div class="font-bold text-white uppercase">SOBUJ</div>
-                    <div class="text-[9px] text-slate-500 mt-0.5">c MAFUF b SIDDIQUR</div>
-                </div>
-                <div class="col-span-1 text-center font-bold text-slate-400">0</div>
-                <div class="col-span-1 text-center text-slate-400">2</div>
-                <div class="col-span-1 text-center text-slate-500">0</div>
-                <div class="col-span-1 text-center text-slate-500">0</div>
-                <div class="col-span-2 text-right text-slate-400">0</div>
-            </div>
-
-            <!-- Batter Row 2 -->
-            <div class="grid grid-cols-12 gap-1 p-2.5 text-xs border-b border-slate-800/50 items-center bg-slate-800/20">
-                <div class="col-span-6">
-                    <div class="font-bold text-white uppercase">IBRAMIN</div>
-                    <div class="text-[9px] text-slate-500 mt-0.5">c M.SHANTO b M.SHANTO</div>
-                </div>
-                <div class="col-span-1 text-center font-black text-white">23</div>
-                <div class="col-span-1 text-center text-slate-300">19</div>
-                <div class="col-span-1 text-center text-slate-300">3</div>
-                <div class="col-span-1 text-center text-slate-300">1</div>
-                <div class="col-span-2 text-right text-slate-300">121</div>
-            </div>
-
-            <!-- Batter Row 3 -->
-            <div class="grid grid-cols-12 gap-1 p-2.5 text-xs items-center">
-                <div class="col-span-6">
-                    <div class="font-bold text-white uppercase">MD ISRAFIL</div>
-                    <div class="text-[9px] text-slate-500 mt-0.5">c FARDIN b MEHEDI</div>
-                </div>
-                <div class="col-span-1 text-center font-black text-white">18</div>
-                <div class="col-span-1 text-center text-slate-300">8</div>
-                <div class="col-span-1 text-center text-slate-500">0</div>
-                <div class="col-span-1 text-center text-slate-300">3</div>
-                <div class="col-span-2 text-right text-slate-300">225</div>
+        <!-- Over Timeline (Ball by Ball) -->
+        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <p class="text-xs text-gray-400 uppercase tracking-wider mb-2">This Over</p>
+            <div class="flex gap-2" id="timeline-box">
+                <!-- Timeline balls go here dynamically -->
             </div>
         </div>
 
-    </div>
+        <!-- Playing XI Lists -->
+        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <h3 class="text-sm font-bold text-gray-300 border-b border-gray-700 pb-2 mb-2">📋 Playing XI Squad</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-bold text-xs text-blue-400 mb-1" id="teamA-title">Team A</h4>
+                    <ul id="teamA-xi" class="text-xs space-y-1 text-gray-300"></ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xs text-green-400 mb-1" id="teamB-title">Team B</h4>
+                    <ul id="teamB-xi" class="text-xs space-y-1 text-gray-300"></ul>
+                </div>
+            </div>
+        </div>
+    </main>
 
-    <!-- Footer -->
-    <footer class="text-center py-6 text-[10px] text-slate-500 tracking-wider uppercase">
-        Proudly Developed by You & Me
+    <footer class="bg-gray-950 p-4 text-center text-sm border-t border-gray-800">
+        <p class="text-gray-400">Produced by <span class="text-blue-500 font-extrabold">BEBAK</span></p>
     </footer>
 
+    <script>
+        const dataUrl = "https://raw.githubusercontent.com/CrickScorerBK/cricscorer/main/data.json";
+
+        async function updatePage() {
+            try {
+                const res = await fetch(dataUrl + '?nocache=' + new Date().getTime());
+                const data = await res.json();
+
+                const batting = data.liveScore.battingTeam;
+                document.getElementById('match-header').innerText = `${data.teams.teamA.name} vs ${data.teams.teamB.name}`;
+                document.getElementById('live-runs').innerText = `${data.teams[batting].name}: ${data.liveScore.runs} / ${data.liveScore.wickets}`;
+                document.getElementById('live-overs').innerText = `Overs: ${data.liveScore.overs}.${data.liveScore.balls}`;
+                
+                document.getElementById('str-name').innerText = `🏏 ${data.liveScore.striker} *`;
+                document.getElementById('nstr-name').innerText = `🏏 ${data.liveScore.nonStriker}`;
+                document.getElementById('bwl-name').innerText = `🥎 ${data.liveScore.bowler}`;
+
+                // Timeline Render
+                const tBox = document.getElementById('timeline-box');
+                tBox.innerHTML = '';
+                if(data.liveScore.timeline.length === 0) {
+                    tBox.innerHTML = '<span class="text-xs text-gray-500">Waiting for over to start...</span>';
+                }
+                data.liveScore.timeline.forEach(ball => {
+                    const el = document.createElement('span');
+                    el.className = "w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-black bg-yellow-400";
+                    if(ball === 'W') el.className = "w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-white bg-red-600";
+                    if(ball === '4' || ball === '6') el.className = "w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-white bg-blue-600";
+                    el.innerText = ball;
+                    tBox.appendChild(el);
+                });
+
+                // Playing XI Render
+                document.getElementById('teamA-title').innerText = data.teams.teamA.name;
+                document.getElementById('teamB-title').innerText = data.teams.teamB.name;
+                
+                renderXI('teamA-xi', data.teams.teamA.playingXI);
+                renderXI('teamB-xi', data.teams.teamB.playingXI);
+
+            } catch(e) {}
+        }
+
+        function renderXI(elementId, squadList) {
+            const ul = document.getElementById(elementId);
+            ul.innerHTML = '';
+            if(!squadList || squadList.length === 0) {
+                ul.innerHTML = '<li>Not selected yet</li>';
+                return;
+            }
+            squadList.forEach(name => {
+                const li = document.createElement('li');
+                li.innerText = `• ${name}`;
+                ul.appendChild(li);
+            });
+        }
+
+        updatePage();
+        setInterval(updatePage, 4000);
+    </script>
 </body>
 </html>

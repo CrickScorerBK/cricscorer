@@ -1,0 +1,33 @@
+{
+  "tournamentName": "BEBAK Cricket Championship",
+  "matchType": "Tournament",
+  "auth": {
+    "username": "admin",
+    "password": "123"
+  },
+  "teams": {
+    "teamA": {
+      "name": "Century Hitters",
+      "squad": ["Rumman", "Rashid", "Bebak", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8", "Player 9", "Player 10", "Player 11", "Player 12"],
+      "playingXI": []
+    },
+    "teamB": {
+      "name": "Opponent XI",
+      "squad": ["Opp 1", "Opp 2", "Opp 3", "Opp 4", "Opp 5", "Opp 6", "Opp 7", "Opp 8", "Opp 9", "Opp 10", "Opp 11", "Opp 12"],
+      "playingXI": []
+    }
+  },
+  "liveScore": {
+    "battingTeam": "teamA",
+    "bowlingTeam": "teamB",
+    "runs": 0,
+    "wickets": 0,
+    "overs": 0,
+    "balls": 0,
+    "target": null,
+    "striker": "Rumman",
+    "nonStriker": "Bebak",
+    "bowler": "Opp 1",
+    "timeline": []
+  }
+}
