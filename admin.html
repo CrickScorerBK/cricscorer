@@ -23,7 +23,15 @@
         <div class="bg-gray-800 p-4 rounded-xl flex justify-between items-center">
             <h2 class="font-bold text-blue-400">🏏 BEBAK Live Controller</h2>
         </div>
-        <p class="text-center text-green-400 font-bold">Successfully Logged In!</p>
+        
+        <!-- CONTROL BUTTONS -->
+        <div class="grid grid-cols-2 gap-4">
+            <button class="bg-green-600 p-4 rounded-lg font-bold hover:bg-green-700">+1 Run</button>
+            <button class="bg-green-600 p-4 rounded-lg font-bold hover:bg-green-700">+4 Runs</button>
+            <button class="bg-green-600 p-4 rounded-lg font-bold hover:bg-green-700">+6 Runs</button>
+            <button class="bg-red-600 p-4 rounded-lg font-bold hover:bg-red-700">Wicket</button>
+        </div>
+        <button onclick="location.reload()" class="w-full bg-gray-700 p-2 rounded text-xs">Refresh/Logout</button>
     </div>
     
     <script>
@@ -34,7 +42,6 @@
             if (user === "admin" && pass === "123") {
                 document.getElementById("login-screen").classList.add("hidden");
                 document.getElementById("admin-console").classList.remove("hidden");
-                alert("Login Successful!");
             } else {
                 alert("Wrong Username or Password!");
             }
